@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Non-Vacuous Weak H^1 DKSU Curved Anisotropic 3D Calderon Uniqueness
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of the Dos Santos Ferreira-Kenig-Salo-Uhlmann
+    (DKSU 2009) curved conformally transversally anisotropic (CTA) 3D Calderon uniqueness theorem directly
+    in the non-vacuous Hilbert Sobolev weak H^1(Q_L) conormal anisotropic Dirichlet-to-Neumann (DtN) setting,
+    eliminating both global C^2 Dirichlet solver assumptions and all manual transport and Poincare hypotheses.
+    The six compared theorems establish: (1) CTA boundary determination c_1 = c_2 on partial Q_L directly
+    from weak H^1 anisotropic DtN equality; (2) automatic construction of C^3 Pestov-admissible attenuated
+    geodesic transport solutions X_mu u + lam u = -F from vanishing attenuated geodesic X-ray integrals;
+    (3) Liouville volume invariance of the 2D conformal geodesic flow on S M_0; (4) the automatic geodesic-flow
+    Poincare inequality with constant (sqrt(2) T)^2 / 2; (5) unconditional curved-background CTA uniqueness
+    c_1 = c_2 on Q_L directly from weak H^1 anisotropic DtN data and vanishing attenuated X-ray data for
+    |lam| < 1/T; and (6) an explicit strictly negatively curved (K < 0) CTA witness mu(x, y) = -(1/4)/(1
+    + x^2 + y^2) on Q_1 (T = 5) satisfying every hypothesis simultaneously together with corner-trace
+    weak H^1 solvability.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.DG
+  - math.FA
+  msc2020:
+  - 35R30
+  - 53C22
+  - 35J15
+sources:
+- title: Limiting Carleman weights and anisotropic inverse problems
+  authors:
+  - David Dos Santos Ferreira
+  - Carlos E. Kenig
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Inventiones Mathematicae 178 (2009), no. 1, 119-171; doi:10.1007/s00222-009-0196-4
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes curved-background conformally transversally anisotropic (CTA) 3D Calderon conformal-factor
+    uniqueness on Q_L directly from weak H^1(Q_L) anisotropic DtN data, proving boundary determination,
+    attenuated geodesic transport passage, Liouville volume invariance, geodesic-flow Poincare inequality,
+    and a concrete strictly negatively curved (K < 0) witness.
+completeness:
+  scope: complete
+  note: All six compared theorem proofs in Palomar/Solution.lean and all supporting theorems in NonVacuousDKSUAnisotropicCalderon3D.lean
+    verify with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice,
+    Quot.sound). Palomar/Challenge.lean contains six deliberate sorry placeholders checked against Palomar/Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Proved rotated-face CTA boundary value determination in weak H^1(Q_L), constructed
+      attenuated geodesic-flow transport solutions, proved Liouville volume invariance and the geodesic-flow
+      Poincare inequality on the unit sphere bundle, assembled curved-background DKSU CTA uniqueness,
+      and verified a strictly negatively curved K < 0 concrete witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is checked
+    by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/ include verbatim
+    Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Formulated on the 3D coordinate cube
+    Q_L = (-L/2, L/2]^3 with curved CTA metric g = dx_0^2 + e^{2 mu(x_1, x_2)} (dx_1^2 + dx_2^2) of non-positive
+    transversal Gaussian curvature K <= 0, directly from weak H^1(Q_L) anisotropic DtN data and vanishing
+    attenuated geodesic X-ray transform for |lam| < 1/T (with conformal factor c_1 = c_2 outside the transversal
+    square |x_1|, |x_2| <= L/2). General non-CTA anisotropic metrics remain open.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings, and
+    all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: DKSUAnisotropicCalderon3DChallenge
+  statements:
+  - source: CTA boundary value determination c_1 = c_2 on partial Q_L from weak H^1 anisotropic DtN
+    lean: DKSUAnisotropicCalderon3DChallenge.cta_bdry_value_determination_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousDKSUAnisotropicCalderon3D.cta_bdry_value_determination_3D_H1.
+  - source: Attenuated geodesic flow-integral transport solution X_mu u + lam u = -F
+    lean: DKSUAnisotropicCalderon3DChallenge.attenuated_geodesic_flow_transport_solution_of_vanishing_xray
+    module: Palomar.Solution
+    status: proved
+    note: Bridges IsGeodesicFlow2D via ODE uniqueness to NonVacuousDKSUAnisotropicCalderon3D.attenuated_geodesic_flow_transport_solution_of_vanishing_xray.
+  - source: Liouville volume invariance of the 2D conformal geodesic flow on S M_0
+    lean: DKSUAnisotropicCalderon3DChallenge.liouville_flow_invariance_2D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousDKSUAnisotropicCalderon3D.liouville_flow_invariance_2D.
+  - source: Automatic geodesic-flow Poincare inequality from uniform escape time T
+    lean: DKSUAnisotropicCalderon3DChallenge.geodesic_flow_poincare_2D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousDKSUAnisotropicCalderon3D.geodesic_flow_poincare_2D.
+  - source: DKSU (2009) curved CTA 3D Calderon uniqueness from weak H^1 anisotropic DtN and attenuated
+      X-ray data
+    lean: DKSUAnisotropicCalderon3DChallenge.nonvacuous_dksu_curved_anisotropic_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousDKSUAnisotropicCalderon3D.nonvacuous_dksu_curved_anisotropic_calderon_3D_H1.
+  - source: Explicit strictly negatively curved (K < 0) CTA non-vacuity witness on Q_1 with T = 5
+    lean: DKSUAnisotropicCalderon3DChallenge.nonvacuous_dksu_curved_witness_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousDKSUAnisotropicCalderon3D.nonvacuous_dksu_curved_witness_3D.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes verbatim upstream Apache-2.0
+  helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

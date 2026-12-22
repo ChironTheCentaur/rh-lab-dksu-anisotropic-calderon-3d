@@ -1,0 +1,21 @@
+{
+  "title": "Non-Vacuous Weak H^1 DKSU Curved Anisotropic 3D Calderon Uniqueness in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization of the Dos Santos Ferreira-Kenig-Salo-Uhlmann (2009) curved conformally transversally anisotropic (CTA) 3D Calderon uniqueness theorem directly from non-vacuous weak H^1(Q_L) anisotropic DtN data, with proved Liouville volume invariance, geodesic-flow Poincare inequality, and strictly negatively curved (K < 0) witness.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calderon problem",
+    "anisotropic inverse problem",
+    "limiting Carleman weights",
+    "DKSU",
+    "geodesic flow",
+    "Liouville invariance"
+  ]
+}
