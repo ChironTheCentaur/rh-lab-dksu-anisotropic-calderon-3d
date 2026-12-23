@@ -552,20 +552,24 @@ theorem nonvacuous_dksu_curved_witness_3D :
           ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3) : R3 →L[ℝ] ℝ).contDiff.of_le le_top)))
   obtain ⟨c_min, C_max, hc_min, hE, M, K, hM, hK, hne, hcurv, hW_c3, hconv, hesc, _, _⟩ :=
     MathlibExt.Analysis.Scattering.NonVacuousDKSUAnisotropicCalderon3D.nonvacuous_dksu_curved_witness_3D
+  have hE' : IsAnisoElliptic c_min C_max (ctaAnisoMatR μ c) := hE
   have hc_pos : ∀ x : R3, 0 < c x := by
     intro x
-    have hlo := ((hE x).2 ![0, 1, 0]).1
+    have hlo : c_min * (∑ i : Fin 3, (![0, 1, 0] : Fin 3 → ℝ) i ^ 2) ≤
+        dotProduct (![0, 1, 0] : Fin 3 → ℝ) ((ctaAnisoMatR μ c x).mulVec ![0, 1, 0]) :=
+      ((hE' x).2 ![0, 1, 0]).1
     have hdot : dotProduct (![0, 1, 0] : Fin 3 → ℝ) ((ctaAnisoMatR μ c x).mulVec ![0, 1, 0]) = c x := by
       simp [dotProduct, Matrix.mulVec, Fin.sum_univ_three, ctaAnisoMatR]
     have hsum : ∑ i : Fin 3, (![0, 1, 0] : Fin 3 → ℝ) i ^ 2 = 1 := by
       simp [Fin.sum_univ_three]
-    linarith
+    rw [hsum, mul_one, hdot] at hlo
+    exact lt_of_lt_of_le hc_min hlo
   have hA : ∀ i k, Continuous (fun x => ctaAnisoMatR μ c x i k) :=
     fun i k => (MathlibExt.Analysis.Scattering.DKSUAnisotropicCalderon3D.contDiff_ctaAnisoMatR
       (n := 0) (contDiff_zero.mpr hμ_c3.continuous) (contDiff_zero.mpr hc_c5.continuous) i k).continuous
   refine ⟨c, c_min, C_max,
     MathlibExt.Analysis.Scattering.GeodesicFlowXRayPassage2D.geodesicFlow2D hM hK, M, K,
-    hc_min, hc_c5, hc_pos, hE,
+    hc_min, hc_c5, hc_pos, hE',
     ⟨fun p => MathlibExt.Analysis.Scattering.GeodesicFlowXRayPassage2D.odeGlobalFlow_zero hM hK p,
      fun p t => MathlibExt.Analysis.Scattering.GeodesicFlowXRayPassage2D.odeGlobalFlow_hasDerivAt hM hK p t⟩,
     hM, hK, hne, hcurv, hW_c3, hconv, hesc, ?_, ?_⟩
@@ -575,7 +579,7 @@ theorem nonvacuous_dksu_curved_witness_3D :
       rw [hG_eq]
       exact (mem_H1Box3_iff 1 _).mpr
         (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 1 hL g (hg.of_le (by norm_num))).2
-    obtain ⟨_, _, huniq⟩ := exists_unique_weakAnisoLift hL hc_min hA hE G hG_mem
+    obtain ⟨_, _, huniq⟩ := exists_unique_weakAnisoLift hL hc_min hA hE' G hG_mem
     have h12 : U₁ = U₂ := (huniq U₁ ⟨hU₁, hsub₁⟩).trans (huniq U₂ ⟨hU₂, hsub₂⟩).symm
     rw [h12]
   · let G := MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 1 hL
@@ -583,7 +587,7 @@ theorem nonvacuous_dksu_curved_witness_3D :
       ((MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.contDiff_cornerSqTrace 1).of_le (by simp))
     refine ⟨G.1, isH1Jet_embH1 hL
       ((MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.contDiff_cornerSqTrace 1).of_le (by simp)), ?_⟩
-    exact exists_unique_weakAnisoLift hL hc_min hA hE G.1 ((mem_H1Box3_iff 1 _).mpr G.2)
+    exact exists_unique_weakAnisoLift hL hc_min hA hE' G.1 ((mem_H1Box3_iff 1 _).mpr G.2)
 
 end DKSUAnisotropicCalderon3DChallenge
 end
